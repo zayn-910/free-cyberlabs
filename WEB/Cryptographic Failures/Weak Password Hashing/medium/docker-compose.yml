@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: carepoint-clinic-medium:1.0.0
+    container_name: carepoint-clinic-medium
+    ports:
+      - "127.0.0.1:8082:5000"
+    volumes:
+      - lab-data:/run/lab
+      - lab-db:/data
+    networks:
+      - lab-net
+    restart: unless-stopped
+    labels:
+      org.opencontainers.image.authors: "zayn-910"
+      org.opencontainers.image.title: "CarePoint Clinic (Medium)"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  lab-data:
+  lab-db:
+
+networks:
+  lab-net:
+    driver: bridge

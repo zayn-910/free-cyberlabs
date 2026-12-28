@@ -1,0 +1,45 @@
+{
+  "exported": "2024-11-30",
+  "users": [
+    {
+      "id": 1,
+      "username": "chief",
+      "email": "chief@medicare.example",
+      "full_name": "Chief Administrator",
+      "role": "admin",
+      "password_hash": "849fd995a5fa92df078f95757d1fa978d1b3575c"
+    },
+    {
+      "id": 2,
+      "username": "dr.anita",
+      "email": "dr.anita@medicare.example",
+      "full_name": "Dr. Anita Desai",
+      "role": "doctor",
+      "password_hash": "0799799ee2d369cbd3b0b1623744f9d7d0552604"
+    },
+    {
+      "id": 3,
+      "username": "vikram",
+      "email": "vikram@medicare.example",
+      "full_name": "Vikram Singh",
+      "role": "nurse",
+      "password_hash": "a162109135de07e659936cf8938cdab5059331b5"
+    },
+    {
+      "id": 4,
+      "username": "meera",
+      "email": "meera@example.com",
+      "full_name": "Meera Joshi",
+      "role": "patient",
+      "password_hash": "9951588299adc0a29070c8830ec1614af9281adf"
+    },
+    {
+      "id": 5,
+      "username": "guest",
+      "email": "guest@example.com",
+      "full_name": "Guest User",
+      "role": "patient",
+      "password_hash": "b7a875fc1ea228b9061041b7cec4bd3c52ab3ce3"
+    }
+  ]
+}

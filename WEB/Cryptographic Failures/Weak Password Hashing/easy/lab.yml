@@ -1,0 +1,11 @@
+id: weak-password-hashing-easy
+title: "Weak password hashing — CityCare Clinic Portal (Easy)"
+author: zayn-910
+category: "Cryptographic Failures [A02:2021 / A04:2025]"
+difficulty: easy
+est_minutes: 30
+stack: "Python / Flask"
+ram_mb: 1024
+cost: free
+tested_versions: {docker: "24.0.7", compose: "v2.24.0", python: "3.12.7"}
+tags: [web, cryptography, password-hashing, cracking, flask]

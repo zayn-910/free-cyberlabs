@@ -1,0 +1,11 @@
+id: weak-password-hashing-medium
+title: "Weak password hashing — CarePoint Clinic (Medium)"
+author: zayn-910
+category: "Cryptographic Failures [A02:2021 / A04:2025]"
+difficulty: medium
+est_minutes: 75
+stack: "Python / Flask"
+ram_mb: 1024
+cost: free
+tested_versions: {docker: "24.0.7", compose: "v2.24.0", python: "3.12.7"}
+tags: [web, cryptography, password-hashing, cracking, access-check, flask]
