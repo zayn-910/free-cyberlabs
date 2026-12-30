@@ -1,0 +1,12 @@
+id: sensitive-data-over-plain-http-hard
+title: "Sensitive data over plain HTTP — Hard"
+author: zayn-910
+category: "Cryptographic Failures [A02:2021 / A04:2025]"
+difficulty: hard
+est_minutes: 150
+stack: "Python / Flask"
+ram_mb: 1024
+cost: free
+tested_versions:
+  docker: "not executed (Docker daemon unavailable in the authoring sandbox)"
+  compose: "not executed (Docker daemon unavailable in the authoring sandbox)"

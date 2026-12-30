@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Your reports · Meridian Diagnostics{% endblock %}
+{% block body %}
+<h1>Your reports</h1>
+<p class="demo">Signed in as {{ session.username }} · <a href="{{ url_for('logout') }}">Sign out</a></p>
+<table>
+<tr><th>Report</th><th>Test</th><th>Result</th><th>Reported</th></tr>
+{% for r in reports %}
+<tr><td>{{ r.id }}</td><td>{{ r.test_name }}</td><td>{{ r.result }}</td><td>{{ r.reported_on }}</td></tr>
+{% else %}
+<tr><td colspan="4">No reports yet.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

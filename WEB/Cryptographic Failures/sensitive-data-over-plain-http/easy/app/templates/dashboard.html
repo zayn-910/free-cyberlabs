@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Your record · Sunrise Family Clinic{% endblock %}
+{% block body %}
+<h1>Hello, {{ patient.name }}</h1>
+<p class="demo">Patient code {{ patient_code }} · date of birth {{ patient.dob }}</p>
+<p><a href="{{ url_for('forward') }}">Forward your record to an external address</a> · <a href="{{ url_for('logout') }}">Sign out</a></p>
+<h2>Latest lab results</h2>
+<table>
+<tr><th>Test</th><th>Result</th><th>Collected</th></tr>
+{% for r in records %}
+<tr><td>{{ r.test_name }}</td><td>{{ r.result }}</td><td>{{ r.collected_on }}</td></tr>
+{% else %}
+<tr><td colspan="3">No records yet.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

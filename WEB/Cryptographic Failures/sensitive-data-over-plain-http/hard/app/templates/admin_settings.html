@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Branch settings · Meridian Diagnostics{% endblock %}
+{% block body %}
+<h1>Branch delivery settings</h1>
+<p class="demo">Signed in as {{ session.username }} · <a href="{{ url_for('logout') }}">Sign out</a></p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if endpoint %}<p class="notice">The approved endpoint is {{ endpoint }}.</p>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="endpoint">Approved delivery endpoint</label>
+<input id="endpoint" name="endpoint" type="text" value="{{ endpoint }}" required>
+<button type="submit">Save</button>
+</form>
+<p class="demo">The address must begin with http:// or https:// and must not be a local address.</p>
+{% endblock %}

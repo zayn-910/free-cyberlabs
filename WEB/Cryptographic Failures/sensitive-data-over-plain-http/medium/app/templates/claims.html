@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Claims · Northstar Health Plans{% endblock %}
+{% block body %}
+<h1>Claims queue</h1>
+<p class="demo">Signed in as {{ session.username }} · <a href="{{ url_for('export') }}">Export a partner batch</a> · <a href="{{ url_for('logout') }}">Sign out</a></p>
+<table>
+<tr><th>Claim</th><th>Member</th><th>Policy</th><th>Status</th><th>Amount</th><th>Submitted</th></tr>
+{% for c in claims %}
+<tr><td>{{ c.id }}</td><td>{{ c.member_name }}</td><td>{{ c.policy_number }}</td><td>{{ c.status }}</td><td>{{ '%.2f' % (c.amount_cents / 100.0) }}</td><td>{{ c.submitted_on }}</td></tr>
+{% else %}
+<tr><td colspan="6">No claims.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Forward your record · Sunrise Family Clinic{% endblock %}
+{% block body %}
+<h1>Forward your record</h1>
+<p>The portal can send your full record to an external records address, for example a specialist's office.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if sent %}<p class="notice">Your record was sent to {{ sent }}.</p>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="destination">Destination address</label>
+<input id="destination" name="destination" type="text" placeholder="https://example.org/inbox" required>
+<button type="submit">Send my record</button>
+</form>
+<p class="demo">The address must begin with http:// or https://.</p>
+{% endblock %}

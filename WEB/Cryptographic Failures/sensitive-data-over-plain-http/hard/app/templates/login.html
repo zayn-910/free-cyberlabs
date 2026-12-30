@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Meridian Diagnostics{% endblock %}
+{% block body %}
+<h1>Portal sign in</h1>
+<p>Sign in with your Meridian credentials.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="username">Username</label>
+<input id="username" name="username" type="text" autocomplete="username" required>
+<label for="passphrase">Passphrase</label>
+<input id="passphrase" name="passphrase" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button>
+</form>
+{% endblock %}

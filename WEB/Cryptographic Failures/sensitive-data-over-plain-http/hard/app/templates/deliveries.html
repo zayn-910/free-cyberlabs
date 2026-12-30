@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delivery history · Meridian Diagnostics{% endblock %}
+{% block body %}
+<h1>Delivery history</h1>
+<p class="demo"><a href="{{ url_for('staff_reports') }}">Reports</a> · <a href="{{ url_for('deliver') }}">Deliver a report</a> · <a href="{{ url_for('logout') }}">Sign out</a></p>
+<table>
+<tr><th>Report</th><th>Destination</th><th>Status</th><th>When</th></tr>
+{% for d in deliveries %}
+<tr><td>{{ d.report_id }}</td><td>{{ d.destination }}</td><td>{{ d.status }}</td><td>{{ d.created_at }}</td></tr>
+{% else %}
+<tr><td colspan="4">No deliveries.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

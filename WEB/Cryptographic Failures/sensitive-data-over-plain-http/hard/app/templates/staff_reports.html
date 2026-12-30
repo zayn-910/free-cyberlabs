@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Reports · Meridian Diagnostics{% endblock %}
+{% block body %}
+<h1>Patient reports</h1>
+<p class="demo">Signed in as {{ session.username }} · <a href="{{ url_for('staff_deliveries') }}">Delivery history</a> · <a href="{{ url_for('deliver') }}">Deliver a report</a> · <a href="{{ url_for('logout') }}">Sign out</a></p>
+<table>
+<tr><th>Report</th><th>Patient</th><th>Test</th><th>Result</th><th>Reported</th></tr>
+{% for r in reports %}
+<tr><td>{{ r.id }}</td><td>{{ r.patient_name }}</td><td>{{ r.test_name }}</td><td>{{ r.result }}</td><td>{{ r.reported_on }}</td></tr>
+{% else %}
+<tr><td colspan="5">No reports.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

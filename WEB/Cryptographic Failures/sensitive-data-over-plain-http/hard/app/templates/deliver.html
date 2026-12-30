@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Deliver a report · Meridian Diagnostics{% endblock %}
+{% block body %}
+<h1>Deliver a report</h1>
+<p>Send a report to the branch's approved delivery endpoint.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if sent %}<p class="notice">The report was sent to {{ sent }}.</p>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="report_id">Report id</label>
+<input id="report_id" name="report_id" type="text" required>
+<label for="destination">Destination override (admin use only)</label>
+<input id="destination" name="destination" type="text" placeholder="leave blank to use the approved endpoint">
+<button type="submit">Deliver report</button>
+</form>
+<p class="demo">The address must begin with http:// or https:// and must not be a local address.</p>
+{% endblock %}

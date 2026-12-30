@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Export a partner batch · Northstar Health Plans{% endblock %}
+{% block body %}
+<h1>Export a partner batch</h1>
+<p>Send the current batch to a partner clearinghouse. Approved partner domain: <strong>northstar-partners.example</strong>.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if sent %}<p class="notice">The batch was sent to {{ sent }}.</p>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="destination">Destination address</label>
+<input id="destination" name="destination" type="text" placeholder="https://export.northstar-partners.example/inbox" required>
+<button type="submit">Send batch</button>
+</form>
+<p class="demo">The address must begin with http:// or https:// and contain the approved partner domain.</p>
+{% endblock %}
