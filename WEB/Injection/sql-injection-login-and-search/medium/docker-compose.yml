@@ -1,0 +1,30 @@
+name: sqli-login-search-medium
+
+services:
+  app:
+    build: .
+    image: sqli-login-search-medium:1.0.0
+    ports:
+      - "127.0.0.1:8082:8082"
+    networks:
+      - labnet
+    volumes:
+      - runtime:/run/lab
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8082/health').status==200 else 1)"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+    restart: unless-stopped
+
+networks:
+  labnet:
+    driver: bridge
+
+volumes:
+  runtime:

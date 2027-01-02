@@ -1,0 +1,12 @@
+id: sql-injection-login-and-search
+title: "SQL injection (login and search)"
+author: zayn-910
+category: "Injection [A03:2021 / A05:2025]"
+difficulty: easy
+est_minutes: 25
+stack: "Python / Flask"
+ram_mb: 512
+cost: free
+tested_versions:
+  docker: "not yet built in CI; pin verified by image tag only"
+  compose: "v2 syntax (compose spec); run docker compose config to confirm"
